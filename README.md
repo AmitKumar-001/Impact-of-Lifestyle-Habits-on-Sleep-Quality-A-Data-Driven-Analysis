@@ -1,97 +1,152 @@
-# 💤 Impact of Lifestyle Habits on Sleep Quality – A Data-Driven Analysis  
+# 💤 Impact of Lifestyle Habits on Sleep Quality – A Data-Driven Analysis
 
 ## 📘 Project Overview
-This project aims to analyze how lifestyle habits — including **stress level, physical activity, BMI, occupation, and heart rate** — influence the **quality of sleep**.  
-The analysis is based on a real-world dataset sourced from Kaggle and is part of my **MCA (Data Analytics)** coursework at **Chandigarh University**.
+This project explores how lifestyle and physiological factors such as **stress**, **physical activity**, **heart rate**, and **BMI** influence **sleep quality and disorders** (Insomnia, Sleep Apnea, None).  
+The goal is to uncover actionable insights and build a **predictive model** that can classify sleep disorder types based on real-world behavioural data.
 
 ---
 
 ## 🎯 Objectives
-- To explore the relationship between lifestyle factors and sleep quality.  
-- To identify which parameters (e.g., stress, BMI, activity level) most affect sleep disorders.  
-- To clean, preprocess, and validate real-world health data for reliable analysis.  
-- To build a foundation for future predictive modeling of sleep disorders.
+- Analyse lifestyle and health metrics to understand their impact on sleep quality.
+- Identify major correlations between **stress**, **activity**, **heart rate**, and **sleep duration**.
+- Develop and evaluate machine learning models to **predict sleep disorders**.
+- Present findings through data visualisations and clear insights for health optimisation.
 
 ---
 
-## 🧩 Dataset Information
-**Source:** [Lifestyle and Sleep Patterns Dataset – Kaggle](https://www.kaggle.com/datasets/minahilfatima12328/lifestyle-and-sleep-patterns)  
-**Records:** 400+  
-**Attributes:** 13 (Age, Gender, Occupation, Sleep Duration, Quality of Sleep, Stress Level, BMI Category, etc.)  
-**Target Variable:** *Sleep Disorder* (`None`, `Insomnia`, `Sleep Apnea`)
+## 📊 Dataset Information
+**Source:** [Kaggle – Lifestyle and Sleep Patterns Dataset](https://www.kaggle.com/datasets/minahilfatima12328/lifestyle-and-sleep-patterns?)
+
+**Total Records:** 374  
+**Features:** 13 (Numeric + Categorical)
+
+| Category | Example Columns |
+|-----------|------------------|
+| Demographics | Gender, Age, Occupation |
+| Lifestyle | Sleep Duration, Physical Activity Level, Stress Level, Daily Steps |
+| Health Metrics | Heart Rate, Blood Pressure, BMI Category |
+| Target | Sleep Disorder (None, Insomnia, Sleep Apnea) |
 
 ---
 
-## 🧠 Methodology
+## 🧩 Methodology
+### 1️⃣ Data Preparation
+- Loaded and validated dataset in **Google Colab**.
+- Cleaned nulls, standardised categories, and validated ranges (e.g., Age 18-70, HR 60-100 bpm, BP 90/60–180/120).
+- Split composite fields (e.g., Blood Pressure → Systolic / Diastolic).
 
-### ⚙️ Project Workflow
-1. **Setup & Environment Preparation** – Configured Google Colab with Google Drive & GitHub integration.  
-2. **Data Loading** – Imported CSV dataset and reviewed structure.  
-3. **Data Cleaning & Preprocessing**  
-   - Handled missing, duplicate, and inconsistent entries.  
-   - Standardized categorical features (e.g., *Gender*, *BMI Category*).  
-   - Split `Blood Pressure` into `Systolic` and `Diastolic` numeric columns.  
-   - Validated practical ranges for all numeric variables (e.g., Age 18–70, BP 90–180 / 60–120).  
-4. **Validation & Quality Check** – Verified category integrity and corrected invalid labels.  
-5. *(Next Phase)* **Exploratory Data Analysis (EDA)** – Visualize relationships & correlations.  
-6. *(Optional)* **Predictive Modeling** – Build a classifier for Sleep Disorder.  
+### 2️⃣ Exploratory Data Analysis (EDA)
+- **Univariate Analysis:** Examined distributions and summary statistics.
+- **Bivariate & Multivariate Analysis:** Explored interactions (e.g., Sleep Duration ↔ Stress).
+- **Correlation Matrix:** Quantified relationships among numerical features.
 
----
-
-## 🧰 Tools & Technologies
-| Category | Tools |
-|-----------|-------|
-| Programming | Python |
-| Environment | Google Colab |
-| Libraries | Pandas, NumPy, Matplotlib, Seaborn |
-| Version Control | GitHub |
-| Documentation | Markdown, PDF (CU Phase 1 & 2 Reports) |
+### 3️⃣ Predictive Modelling
+Built classification models to predict sleep disorder type:
+- **Multinomial Logistic Regression**
+- **Random Forest Classifier**
+- **GridSearchCV** used for hyperparameter tuning.
+- Addressed **class imbalance** via weighted Logistic Regression.
 
 ---
 
-## 📊 Key Data Cleaning Highlights
-- Normalized 13 columns and verified realistic data ranges.  
-- Replaced category typos (e.g., `"Normal Weight"` → `"Normal"`).  
-- Converted categorical columns to `category` dtype for efficiency.  
-- Checked duplicate rows and identical columns.  
-- Ensured BP, Stress, Activity, and Heart Rate values within human-feasible limits.
+## 📈 Model Performance Summary
+
+| Model | Type | Accuracy | Macro F1 | Notes |
+|:------|:------|:----------|:----------|:------|
+| **Logistic Regression** | Baseline | **94.7%** | 0.92 | Best interpretable model |
+| **Balanced Logistic Regression** | Weighted | **93.3%** | 0.91 | Fairer across classes |
+| **Random Forest** | Ensemble | **94.7%** | 0.92 | Strong overall performance |
+| **Tuned Random Forest** | GridSearch | **93.3%** | 0.89 | Simplified model, stable accuracy |
 
 ---
 
-## 💡 Next Steps
-- Perform full **EDA** (distributions, heatmaps, pairwise relations).  
-- Derive **insights** on top influencing factors for poor sleep quality.  
-- (Optional) Train a **Logistic Regression / Decision Tree** classifier to predict Sleep Disorder.  
-- Create a **Power BI or Tableau dashboard** for visual storytelling.
+## 🌲 Feature Importance Highlights
+Top predictive features identified by Random Forest:
+1. **Stress Level** — Strongest negative impact on sleep health  
+2. **Quality of Sleep** — Positive indicator of healthy rest  
+3. **Physical Activity Level** — Improves sleep duration and quality  
+4. **Heart Rate** — Elevated HR linked with sleep apnea  
+5. **Sleep Duration** — Longer rest correlates with lower disorder risk  
 
 ---
 
-## 🧾 Deliverables
-- Jupyter Notebook: `Sleep_Study.ipynb`  
-- PDF Reports: *Phase 1 Synopsis*, *Phase 2 Development Phase*  
-- Cleaned Dataset (CSV)  
-- Visual Insights (to be added post-EDA)
+## 🧮 Logistic Regression Insights
+| Disorder | Top Negative Indicators | Top Positive Indicators |
+|-----------|--------------------------|---------------------------|
+| **Insomnia** | Nurse, Short Sleep Duration, Low Daily Steps | Teacher, High Systolic BP, Older Age |
+| **None** | Teacher, High Diastolic BP, Older Age | Software Engineer, High Sleep Quality, Doctor |
+| **Sleep Apnea** | Engineer, High Physical Activity | Nurse, High Heart Rate, Long Sleep Duration |
 
 ---
 
-## 📈 Example Insights (Upcoming)
-After completing EDA, the following insights will be explored:
-- Correlation between **Stress Level** and **Quality of Sleep**  
-- How **Physical Activity Level** affects **Sleep Duration**  
-- Distribution of **Sleep Disorders** across **Occupation Types** and **BMI Categories**
+## 🔍 Key Insights
+- **Stress** inversely affects both **sleep duration** and **quality**.  
+- **Physical activity** improves rest and mitigates stress-induced sleep issues.  
+- **Heart rate** and **BMI** are strong physiological indicators of sleep disorders.  
+- **Healthcare and teaching professionals** show higher disorder prevalence due to workload and irregular schedules.
 
 ---
 
-## 🧑‍💻 Author
+## 🧾 Conclusions
+- Lifestyle and physiological data can effectively predict sleep disorder risk with **~95% accuracy**.  
+- Models confirm that **stress, activity level, and heart rate** are the most actionable predictors.  
+- Results can aid in designing **preventive health programs** and **personalized sleep tracking tools**.
+
+---
+
+## 🛠️ Tech Stack
+- **Programming:** Python  
+- **Libraries:** Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn  
+- **Environment:** Google Colab, GitHub  
+- **Visualisation:** Matplotlib & Seaborn (EDA, feature importance, correlation heatmaps)  
+- **Version Control:** Git / GitHub  
+
+---
+
+## 📊 Visual Highlights
+- Correlation Matrix – lifestyle vs. sleep quality  
+- Random Forest Feature Importance – top predictors  
+- Logistic Regression Coefficients Heatmap – class-wise interpretation  
+- Confusion Matrix & ROC Curves – model evaluation  
+
+---
+
+## 📘 Project Files
+| File | Description |
+|------|--------------|
+| `Sleep_Study.ipynb` | Main Colab notebook containing preprocessing, EDA, modelling |
+| `Phase 1 Synopsis.pdf` | Project synopsis submitted to University |
+| `Phase 2 Development.pdf` | Detailed development phase documentation |
+| `Project Work – Assignment.pdf` | Official project guidelines |
+| `Impact of Lifestyle Habits on Sleep Quality.pdf` | Final Report |
+
+---
+
+## 📈 Results Summary
+- Achieved **~95% accuracy** using Logistic Regression & Random Forest models.  
+- Discovered actionable correlations between **stress**, **activity**, and **sleep disorders**.  
+- Validated strong real-world relevance for **healthcare, HR analytics, and wellness domains**.
+
+---
+
+## 💡 Future Enhancements
+- Integrate SHAP for explainable AI insights.  
+- Extend the dataset with Indian-region participants.  
+- Deploy as a **Streamlit Dashboard / Flask API** for interactive predictions.  
+- Include temporal patterns using wearable (Fitbit / smartwatch) data.
+
+---
+
+## 👨‍💻 Author
 **Amit Kumar**  
-MCA (Data Analytics) – Chandigarh University  
-🔗 [LinkedIn Profile](www.linkedin.com/in/amit-kumar-7629b6139) 
-• [GitHub Profile](https://github.com/AmitKumar-001)
+🎓 MCA (Data Analytics), Chandigarh University  
+💼 Aspiring Data Analyst | Skilled in Data Visualization & Predictive Modeling  
+
+**🔗 Links**
+- 📁 [GitHub Repository](https://github.com/AmitKumar-001)  
+- 🔗 [Google Colab Notebook](https://colab.research.google.com/drive/1T5c-VcSt7Qs5dRTPvFqkYXo-HGJ07Cae?usp=sharing?)
+- 💼 [LinkedIn](https://www.linkedin.com/in/amit-kumar-7629b6139)
 
 ---
 
-## 🏁 Summary
-This project demonstrates the application of **data cleaning, validation, and exploratory data analysis** on a real-world health dataset.  
-It reflects practical skills in **Python-based analytics, data preprocessing, and reporting** — essential for data analyst roles.
-
----
+⭐ **If you find this project helpful, please give it a star on GitHub!**
